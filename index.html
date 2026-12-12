@@ -4,46 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nexora - Registration</title>
+    <title>DOM Counter</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="container">
+    <div class="counter-container">
+        <h1>DOM Counter</h1>
+        <p>Simple Interactive Counter</p>
 
-        <div class="form-box">
-            <h1>NEXORA</h1>
-            <p class="subtitle">Create Your Account</p>
+        <h2 id="count">0</h2>
 
-            <form id="registrationForm">
-
-                <label>Full Name</label>
-                <input type="text" id="name" placeholder="Enter your name">
-                <small id="nameError"></small>
-
-                <label>Email Address</label>
-                <input type="email" id="email" placeholder="Enter your email">
-                <small id="emailError"></small>
-
-                <label>Phone Number</label>
-                <input type="tel" id="phone" placeholder="Enter phone number">
-                <small id="phoneError"></small>
-
-                <label>Password</label>
-                <input type="password" id="password" placeholder="Create password">
-                <small id="passwordError"></small>
-
-                <button type="submit">Create Account</button>
-
-                <p id="successMessage"></p>
-
-            </form>
-
-            <p class="footer-text">
-                Already have an account? <a href="#">Login</a>
-            </p>
+        <div class="buttons">
+            <button id="decrease">−</button>
+            <button id="reset">Reset</button>
+            <button id="increase">+</button>
         </div>
-
     </div>
 
     <script src="script.js"></script>
