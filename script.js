@@ -1,48 +1,66 @@
 
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+const form = document.getElementById("registrationForm");
 
-// Mobile navigation
-menuToggle.addEventListener("click", function () {
-    navLinks.classList.toggle("active");
+form.addEventListener("submit", function(event) {
 
-    const isOpen = navLinks.classList.contains("active");
-    menuToggle.setAttribute("aria-expanded", isOpen);
-    menuToggle.textContent = isOpen ? "✕" : "☰";
+    event.preventDefault();
+
+    // Get input values
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const password = document.getElementById("password").value;
+
+    // Error elements
+    const nameError = document.getElementById("nameError");
+    const emailError = document.getElementById("emailError");
+    const phoneError = document.getElementById("phoneError");
+    const passwordError = document.getElementById("passwordError");
+    const successMessage = document.getElementById("successMessage");
+
+    // Clear previous messages
+    nameError.textContent = "";
+    emailError.textContent = "";
+    phoneError.textContent = "";
+    passwordError.textContent = "";
+    successMessage.textContent = "";
+
+    let isValid = true;
+
+    // Name validation
+    if (name.length < 3) {
+        nameError.textContent = "Name must contain at least 3 characters.";
+        isValid = false;
+    }
+
+    // Email validation
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        emailError.textContent = "Enter a valid email address.";
+        isValid = false;
+    }
+
+    // Phone validation
+    const phonePattern = /^[0-9]{10}$/;
+
+    if (!phonePattern.test(phone)) {
+        phoneError.textContent = "Enter a valid 10-digit phone number.";
+        isValid = false;
+    }
+
+    // Password validation
+    if (password.length < 8) {
+        passwordError.textContent = "Password must contain at least 8 characters.";
+        isValid = false;
+    }
+
+    // Success message
+    if (isValid) {
+        successMessage.textContent =
+            "Registration Successful! Welcome to NEXORA.";
+
+        form.reset();
+    }
+
 });
-
-// Close menu after clicking a link
-document.querySelectorAll(".nav-links a").forEach(function(link) {
-    link.addEventListener("click", function() {
-        navLinks.classList.remove("active");
-        menuToggle.textContent = "☰";
-        menuToggle.setAttribute("aria-expanded", "false");
-    });
-});
-
-// Add reveal animation
-document.querySelectorAll(
-    ".about, .section-heading, .service-card, .contact"
-).forEach(function(element) {
-    element.classList.add("reveal");
-});
-
-// Scroll animation
-const observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("show");
-            observer.unobserve(entry.target);
-        }
-    });
-}, {
-    threshold: 0.15
-});
-
-document.querySelectorAll(".reveal").forEach(function(element) {
-    observer.observe(element);
-});
-
-// Automatic copyright year
-document.getElementById("year").textContent =
-    new Date().getFullYear();
