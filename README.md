@@ -1,16 +1,39 @@
-# React + Vite
+# Level 3 - Task 2: Performance Optimization
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project Name
+GitHub User Search
 
-Currently, two official plugins are available:
+## Project Description
+A React-based application that allows users to search GitHub profiles using the GitHub API.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Performance Optimizations
 
-## React Compiler
+1. Implemented API response caching to reduce repeated API requests.
+2. Added AbortController to cancel unnecessary API requests.
+3. Implemented debounced search with a 500ms delay.
+4. Added lazy loading for profile images.
+5. Used asynchronous image decoding.
+6. Optimized CSS and responsive layouts.
+7. Used Vite production build for JavaScript and CSS minification.
+8. Added cache size limit to prevent unlimited memory usage.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technologies Used
+- React.js
+- JavaScript
+- CSS
+- GitHub REST API
+- Vite
+- Google Lighthouse
 
-## Expanding the ESLint configuration
+## Lighthouse Performance Results
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Initial Performance Score: 71
+- Improved Performance Score: 97
+
+## Production Build
+Command: `npm run build`
+
+Build Status: Successful
+
+## Conclusion
+The project was optimized to improve loading performance, reduce unnecessary API requests, and provide a better user experience.
